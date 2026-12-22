@@ -222,6 +222,23 @@ public static class Win32
     [return: MarshalAs(UnmanagedType.Bool)]
     public static extern bool SetForegroundWindow(IntPtr hWnd);
 
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool SetProcessWorkingSetSize(IntPtr hProcess, IntPtr dwMinimumWorkingSetSize, IntPtr dwMaximumWorkingSetSize);
+
+    public static void TrimWorkingSet()
+    {
+        try
+        {
+            using var proc = System.Diagnostics.Process.GetCurrentProcess();
+            SetProcessWorkingSetSize(proc.Handle, new IntPtr(-1), new IntPtr(-1));
+        }
+        catch
+        {
+            // Ignore trimming failure on restricted environments.
+        }
+    }
+
     public static bool IsKeyDown(int vKey) => (GetAsyncKeyState(vKey) & 0x8000) != 0;
 
     public static RECT GetVirtualScreenRect() => new()

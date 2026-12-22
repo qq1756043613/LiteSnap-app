@@ -121,8 +121,14 @@ function Rebuild-LocalExeIfNeeded {
     }
 
     Copy-Item (Join-Path $PublishDir "LiteSnap.exe") $ExePath -Force
+
+    # Auto-clean temporary build directories (obj/bin/publish) to keep folder under ~1 MB
+    foreach ($tmpDir in @($PublishDir, (Join-Path $ScriptDir "LiteSnap\bin"), (Join-Path $ScriptDir "LiteSnap\obj"))) {
+        if (Test-Path $tmpDir) { Remove-Item $tmpDir -Recurse -Force -ErrorAction SilentlyContinue }
+    }
+
     Start-LiteSnap
-    Write-Host "本地 LiteSnap.exe 已更新编译完成。" -ForegroundColor Green
+    Write-Host "本地 LiteSnap.exe 已更新编译并清理临时缓存。" -ForegroundColor Green
     Write-Host ""
     return $true
 }

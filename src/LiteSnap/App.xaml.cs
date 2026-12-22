@@ -57,6 +57,13 @@ public partial class App : System.Windows.Application
         // Keep startup state synchronized with registry
         _settings.StartWithWindows = StartupService.IsStartupEnabled();
 
+        // Trim startup working set once tray initialization settles so idle Task Manager memory stays minimal
+        _ = Task.Run(async () =>
+        {
+            await Task.Delay(TimeSpan.FromSeconds(2.5));
+            TrimIdleMemory();
+        });
+
         // Optional silent background update check shortly after launch
         if (_settings.AutoCheckUpdates)
         {
@@ -110,8 +117,15 @@ public partial class App : System.Windows.Application
             _isCapturing = false;
             _hotkeyService.IsPaused = false;
 
-            // Release large multi-monitor capture bitmap buffers promptly to stay lightweight in tray
-            GC.Collect(GC.MaxGeneration, GCCollectionMode.Optimized, blocking: false);
+            // Release large multi-monitor capture buffers and trim working set promptly
+            if (_pinWindows.Count == 0)
+            {
+                TrimIdleMemory();
+            }
+            else
+            {
+                GC.Collect(GC.MaxGeneration, GCCollectionMode.Optimized, blocking: false);
+            }
         }
     }
 
@@ -147,6 +161,10 @@ public partial class App : System.Windows.Application
         {
             _pinWindows.Remove(pin);
             _trayService.RefreshMenuState();
+            if (_pinWindows.Count == 0 && !_isCapturing)
+            {
+                TrimIdleMemory();
+            }
         };
         pin.Show();
         _trayService.RefreshMenuState();
@@ -271,6 +289,21 @@ public partial class App : System.Windows.Application
         _updateWindow.Closed += (_, _) => _updateWindow = null;
         _updateWindow.Show();
         _updateWindow.Activate();
+    }
+
+    private static void TrimIdleMemory()
+    {
+        try
+        {
+            GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, blocking: true, compacting: true);
+            GC.WaitForPendingFinalizers();
+            GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, blocking: true, compacting: true);
+            Win32.TrimWorkingSet();
+        }
+        catch
+        {
+            // Ignore transient GC/trim errors
+        }
     }
 
     private void ExitApplication()
