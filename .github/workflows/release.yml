@@ -1,0 +1,62 @@
+name: Build and Release LiteSnap
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag name (e.g. v1.1.0)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Determine release tag
+        id: meta
+        shell: pwsh
+        run: |
+          if ("${{ github.ref_type }}" -eq "tag") {
+            $tag = "${{ github.ref_name }}"
+          } elseif ("${{ inputs.tag }}" -ne "") {
+            $tag = "${{ inputs.tag }}"
+          } else {
+            [xml]$proj = Get-Content "LiteSnap/LiteSnap.csproj"
+            $ver = $proj.Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+            $tag = "v$ver"
+          }
+          echo "tag=$tag" >> $env:GITHUB_OUTPUT
+
+      - name: Publish single-file LiteSnap.exe
+        shell: pwsh
+        run: |
+          dotnet publish "LiteSnap/LiteSnap.csproj" -c Release -r win-x64 `
+            -p:SelfContained=false `
+            -p:PublishSingleFile=true `
+            -p:DebugType=None `
+            -p:DebugSymbols=false `
+            -o "publish"
+          Get-Item "publish/LiteSnap.exe" | Select-Object Name, Length
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: LiteSnap ${{ steps.meta.outputs.tag }}
+          generate_release_notes: true
+          files: |
+            publish/LiteSnap.exe

@@ -1,0 +1,16 @@
+# Build artifacts
+bin/
+obj/
+publish/
+*.exe
+*.dll
+*.pdb
+
+# IDE & user files
+.vs/
+.idea/
+*.user
+*.suo
+*.cache
+.DS_Store
+Thumbs.db

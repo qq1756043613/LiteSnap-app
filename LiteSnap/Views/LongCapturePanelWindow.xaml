@@ -1,0 +1,166 @@
+<Window x:Class="LiteSnap.Views.LongCapturePanelWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="LiteSnap 长截屏"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        Topmost="True"
+        ShowInTaskbar="False"
+        Width="270"
+        Height="430">
+    <Window.Resources>
+        <Style x:Key="PanelBtnStyle" TargetType="Button">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Margin" Value="3,0"/>
+            <Setter Property="FontFamily" Value="Microsoft YaHei UI"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#2C2C2C"/>
+            <Setter Property="Background" Value="#F3F3F3"/>
+            <Setter Property="BorderBrush" Value="#DCDCDC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#E7E7E7"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#DADADA"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryBtnStyle" TargetType="Button" BasedOn="{StaticResource PanelBtnStyle}">
+            <Setter Property="Background" Value="#07C160"/>
+            <Setter Property="BorderBrush" Value="#07C160"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#06AD56"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#059B4D"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Margin="8"
+            Background="#FCFFFFFF"
+            BorderBrush="#D6D6D6"
+            BorderThickness="1"
+            CornerRadius="9">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="16" ShadowDepth="3" Opacity="0.24" Color="Black"/>
+        </Border.Effect>
+
+        <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Draggable Header -->
+            <Grid Grid.Row="0" MouseLeftButtonDown="Header_MouseLeftButtonDown" Background="Transparent" Cursor="SizeAll">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="8" Height="8" Fill="#07C160" Margin="0,0,6,0"/>
+                    <TextBlock Text="长截屏 · 手动滚动"
+                               FontFamily="Microsoft YaHei UI"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               Foreground="#1F1F1F"/>
+                </StackPanel>
+                <TextBlock x:Name="DimensionText"
+                           Grid.Column="1"
+                           FontFamily="Consolas"
+                           FontSize="11.5"
+                           Foreground="#666666"
+                           VerticalAlignment="Center"
+                           Text="0 × 0"/>
+            </Grid>
+
+            <!-- Live Status Banner -->
+            <Border x:Name="StatusBanner"
+                    Grid.Row="1"
+                    Margin="0,7,0,7"
+                    Padding="8,5"
+                    CornerRadius="5"
+                    Background="#EEFBF3">
+                <TextBlock x:Name="StatusText"
+                           FontFamily="Microsoft YaHei UI"
+                           FontSize="11.5"
+                           Foreground="#069B4D"
+                           TextWrapping="Wrap"
+                           Text="请用鼠标滚轮缓慢向下滚动目标窗口"/>
+            </Border>
+
+            <!-- Live Scrollable Stitched Preview -->
+            <Border Grid.Row="2"
+                    Background="#F2F3F5"
+                    BorderBrush="#E2E2E2"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    ClipToBounds="True">
+                <ScrollViewer x:Name="PreviewScrollViewer"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+                    <Image x:Name="PreviewImage"
+                           Stretch="Uniform"
+                           Margin="4"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Action Buttons Row 1: Copy / Save / Pin -->
+            <UniformGrid Grid.Row="3" Columns="3" Margin="0,9,0,0">
+                <Button Style="{StaticResource PrimaryBtnStyle}" Content="复制" ToolTip="完成并复制到剪贴板" Click="BtnCopy_Click"/>
+                <Button Style="{StaticResource PanelBtnStyle}" Content="保存" ToolTip="另存为图片文件" Click="BtnSave_Click"/>
+                <Button Style="{StaticResource PanelBtnStyle}" Content="贴图" ToolTip="固定在最前" Click="BtnPin_Click"/>
+            </UniformGrid>
+
+            <!-- Action Buttons Row 2: Reset / Cancel -->
+            <UniformGrid Grid.Row="4" Columns="2" Margin="0,6,0,0">
+                <Button Style="{StaticResource PanelBtnStyle}" Content="重新开始" Click="BtnReset_Click"/>
+                <Button Style="{StaticResource PanelBtnStyle}" Content="取消 (Esc)" Foreground="#D93B30" Click="BtnCancel_Click"/>
+            </UniformGrid>
+        </Grid>
+    </Border>
+</Window>
