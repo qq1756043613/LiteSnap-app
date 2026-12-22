@@ -165,7 +165,7 @@ public partial class PinWindow : Window
         TitleBarOverlay.IsHitTestVisible = showBar;
         CornerGripVisual.Opacity = hovered && !_isCustomMaximized ? 0.9 : 0.0;
         FrameBorder.BorderBrush = hovered
-            ? new SolidColorBrush(WpfColor.FromRgb(0x07, 0xC1, 0x60))
+            ? new SolidColorBrush(WpfColor.FromRgb(0x6B, 0x72, 0x80))
             : new SolidColorBrush(WpfColor.FromArgb(0x50, 0x00, 0x00, 0x00));
     }
 

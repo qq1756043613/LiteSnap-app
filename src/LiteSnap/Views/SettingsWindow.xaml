@@ -58,8 +58,8 @@
         </Style>
 
         <Style x:Key="PrimaryBtnStyle" TargetType="Button" BasedOn="{StaticResource FlatBtnStyle}">
-            <Setter Property="Background" Value="#07C160"/>
-            <Setter Property="BorderBrush" Value="#07C160"/>
+            <Setter Property="Background" Value="#3A3F47"/>
+            <Setter Property="BorderBrush" Value="#3A3F47"/>
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Template">
@@ -70,7 +70,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#06AD56"/>
+                                <Setter TargetName="Bd" Property="Background" Value="#2B3038"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -110,7 +110,7 @@
                           Checked="YieldToWeChatCheck_Changed"
                           Unchecked="YieldToWeChatCheck_Changed"/>
 
-                <Border Background="#F2FAF5" BorderBrush="#CBEFD9" BorderThickness="1" CornerRadius="5" Padding="9,6" Margin="0,0,0,10">
+                <Border Background="#F3F4F6" BorderBrush="#DCE0E5" BorderThickness="1" CornerRadius="5" Padding="9,6" Margin="0,0,0,10">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
@@ -118,7 +118,7 @@
                         </Grid.ColumnDefinitions>
                         <TextBlock x:Name="WeChatStatusText"
                                    FontSize="11.5"
-                                   Foreground="#068A45"
+                                   Foreground="#374151"
                                    TextWrapping="Wrap"
                                    VerticalAlignment="Center"/>
                         <Button Grid.Column="1" Content="刷新" Style="{StaticResource FlatBtnStyle}" Height="24" Padding="8,0" Margin="8,0,0,0" FontSize="11" Click="BtnRefreshWeChat_Click"/>
@@ -177,7 +177,7 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <TextBlock Text="GitHub 同步更新" FontSize="14" FontWeight="SemiBold" Foreground="#1F1F1F" VerticalAlignment="Center"/>
-                    <TextBlock x:Name="VersionBadgeText" Grid.Column="1" FontFamily="Consolas" FontSize="12" Foreground="#07C160" VerticalAlignment="Center" Text="v1.1.0"/>
+                    <TextBlock x:Name="VersionBadgeText" Grid.Column="1" FontFamily="Consolas" FontSize="12" Foreground="#4B5563" VerticalAlignment="Center" Text="v1.1.2"/>
                 </Grid>
 
                 <TextBlock Text="GitHub 仓库（owner/repo 或完整地址）" FontSize="12" Foreground="#555555" Margin="0,0,0,4"/>

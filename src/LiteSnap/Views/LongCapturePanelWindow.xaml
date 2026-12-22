@@ -47,8 +47,8 @@
         </Style>
 
         <Style x:Key="PrimaryBtnStyle" TargetType="Button" BasedOn="{StaticResource PanelBtnStyle}">
-            <Setter Property="Background" Value="#07C160"/>
-            <Setter Property="BorderBrush" Value="#07C160"/>
+            <Setter Property="Background" Value="#3A3F47"/>
+            <Setter Property="BorderBrush" Value="#3A3F47"/>
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Template">
@@ -64,10 +64,10 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#06AD56"/>
+                                <Setter TargetName="Bd" Property="Background" Value="#2B3038"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#059B4D"/>
+                                <Setter TargetName="Bd" Property="Background" Value="#1F2329"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -101,7 +101,7 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Ellipse Width="8" Height="8" Fill="#07C160" Margin="0,0,6,0"/>
+                    <Ellipse Width="8" Height="8" Fill="#6B7280" Margin="0,0,6,0"/>
                     <TextBlock Text="长截屏 · 手动滚动"
                                FontFamily="Microsoft YaHei UI"
                                FontSize="13"
@@ -123,11 +123,11 @@
                     Margin="0,7,0,7"
                     Padding="8,5"
                     CornerRadius="5"
-                    Background="#EEFBF3">
+                    Background="#F2F4F7">
                 <TextBlock x:Name="StatusText"
                            FontFamily="Microsoft YaHei UI"
                            FontSize="11.5"
-                           Foreground="#069B4D"
+                           Foreground="#374151"
                            TextWrapping="Wrap"
                            Text="请用鼠标滚轮缓慢向下滚动目标窗口"/>
             </Border>

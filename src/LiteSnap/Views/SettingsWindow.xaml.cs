@@ -71,8 +71,8 @@ public partial class SettingsWindow : Window
     {
         if (sender is System.Windows.Controls.TextBox tb)
         {
-            tb.BorderBrush = new SolidColorBrush(WpfColor.FromRgb(0x07, 0xC1, 0x60));
-            tb.Background = new SolidColorBrush(WpfColor.FromRgb(0xEE, 0xFB, 0xF3));
+            tb.BorderBrush = new SolidColorBrush(WpfColor.FromRgb(0x4B, 0x55, 0x63));
+            tb.Background = new SolidColorBrush(WpfColor.FromRgb(0xEE, 0xF0, 0xF3));
         }
     }
 

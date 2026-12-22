@@ -37,8 +37,8 @@
         </Style>
 
         <Style x:Key="PrimaryBtnStyle" TargetType="Button" BasedOn="{StaticResource FlatBtnStyle}">
-            <Setter Property="Background" Value="#07C160"/>
-            <Setter Property="BorderBrush" Value="#07C160"/>
+            <Setter Property="Background" Value="#3A3F47"/>
+            <Setter Property="BorderBrush" Value="#3A3F47"/>
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Template">
@@ -49,7 +49,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#06AD56"/>
+                                <Setter TargetName="Bd" Property="Background" Value="#2B3038"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter Property="Opacity" Value="0.45"/>
@@ -64,7 +64,7 @@
     <Border Margin="16" Background="White" BorderBrush="#E6E8EB" BorderThickness="1" CornerRadius="9" Padding="16">
         <StackPanel>
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,8">
-                <Ellipse Width="10" Height="10" Fill="#07C160" Margin="0,0,8,0"/>
+                <Ellipse Width="10" Height="10" Fill="#4B5563" Margin="0,0,8,0"/>
                 <TextBlock x:Name="HeaderTitleText" Text="发现新版本" FontSize="15" FontWeight="SemiBold" Foreground="#1F1F1F"/>
             </StackPanel>
 
@@ -78,7 +78,7 @@
 
             <!-- Download Progress Panel -->
             <StackPanel x:Name="ProgressPanel" Visibility="Collapsed" Margin="0,0,0,12">
-                <ProgressBar x:Name="DownloadProgressBar" Height="8" Minimum="0" Maximum="100" Foreground="#07C160" Background="#EAECEF" BorderThickness="0"/>
+                <ProgressBar x:Name="DownloadProgressBar" Height="8" Minimum="0" Maximum="100" Foreground="#3A3F47" Background="#EAECEF" BorderThickness="0"/>
                 <TextBlock x:Name="ProgressText" FontSize="11.5" Foreground="#666666" Margin="0,5,0,0" Text="正在连接 GitHub 下载..."/>
             </StackPanel>
 

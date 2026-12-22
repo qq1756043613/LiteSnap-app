@@ -11,8 +11,8 @@
         IsHitTestVisible="False">
     <Grid>
         <Rectangle x:Name="BorderRect"
-                   Stroke="#07C160"
-                   StrokeThickness="3"
+                   Stroke="#6B7280"
+                   StrokeThickness="2.5"
                    StrokeDashArray="5,3"
                    Fill="Transparent"/>
     </Grid>

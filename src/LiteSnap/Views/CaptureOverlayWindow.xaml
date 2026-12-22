@@ -67,10 +67,10 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="Tag" Value="Selected">
-                                <Setter TargetName="Ring" Property="BorderBrush" Value="#07C160"/>
+                                <Setter TargetName="Ring" Property="BorderBrush" Value="#3A3F47"/>
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Ring" Property="BorderBrush" Value="#8807C160"/>
+                                <Setter TargetName="Ring" Property="BorderBrush" Value="#883A3F47"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -122,26 +122,26 @@
 
         <!-- Hover window auto-detection highlight -->
         <Border x:Name="HoverRectBorder"
-                BorderBrush="#07C160"
-                BorderThickness="2"
-                Background="#1807C160"
+                BorderBrush="#9CA3AF"
+                BorderThickness="1.5"
+                Background="#14FFFFFF"
                 Visibility="Collapsed"
                 IsHitTestVisible="False"/>
 
         <!-- Active selection border & 8 resize handles -->
         <Canvas x:Name="SelectionVisuals" Visibility="Collapsed" IsHitTestVisible="False">
             <Border x:Name="SelectionBorder"
-                    BorderBrush="#07C160"
+                    BorderBrush="#9CA3AF"
                     BorderThickness="1.5"
                     Background="Transparent"/>
-            <Ellipse x:Name="HandleNW" Width="8" Height="8" Fill="White" Stroke="#07C160" StrokeThickness="1.5"/>
-            <Ellipse x:Name="HandleN"  Width="8" Height="8" Fill="White" Stroke="#07C160" StrokeThickness="1.5"/>
-            <Ellipse x:Name="HandleNE" Width="8" Height="8" Fill="White" Stroke="#07C160" StrokeThickness="1.5"/>
-            <Ellipse x:Name="HandleE"  Width="8" Height="8" Fill="White" Stroke="#07C160" StrokeThickness="1.5"/>
-            <Ellipse x:Name="HandleSE" Width="8" Height="8" Fill="White" Stroke="#07C160" StrokeThickness="1.5"/>
-            <Ellipse x:Name="HandleS"  Width="8" Height="8" Fill="White" Stroke="#07C160" StrokeThickness="1.5"/>
-            <Ellipse x:Name="HandleSW" Width="8" Height="8" Fill="White" Stroke="#07C160" StrokeThickness="1.5"/>
-            <Ellipse x:Name="HandleW"  Width="8" Height="8" Fill="White" Stroke="#07C160" StrokeThickness="1.5"/>
+            <Ellipse x:Name="HandleNW" Width="8" Height="8" Fill="White" Stroke="#4B5563" StrokeThickness="1.5"/>
+            <Ellipse x:Name="HandleN"  Width="8" Height="8" Fill="White" Stroke="#4B5563" StrokeThickness="1.5"/>
+            <Ellipse x:Name="HandleNE" Width="8" Height="8" Fill="White" Stroke="#4B5563" StrokeThickness="1.5"/>
+            <Ellipse x:Name="HandleE"  Width="8" Height="8" Fill="White" Stroke="#4B5563" StrokeThickness="1.5"/>
+            <Ellipse x:Name="HandleSE" Width="8" Height="8" Fill="White" Stroke="#4B5563" StrokeThickness="1.5"/>
+            <Ellipse x:Name="HandleS"  Width="8" Height="8" Fill="White" Stroke="#4B5563" StrokeThickness="1.5"/>
+            <Ellipse x:Name="HandleSW" Width="8" Height="8" Fill="White" Stroke="#4B5563" StrokeThickness="1.5"/>
+            <Ellipse x:Name="HandleW"  Width="8" Height="8" Fill="White" Stroke="#4B5563" StrokeThickness="1.5"/>
         </Canvas>
 
         <!-- Inline Text Editor for Text Annotation -->
@@ -149,7 +149,7 @@
                  Visibility="Collapsed"
                  AcceptsReturn="True"
                  Background="#22FFFFFF"
-                 BorderBrush="#07C160"
+                 BorderBrush="#6B7280"
                  BorderThickness="1"
                  Padding="3,1"
                  FontFamily="Microsoft YaHei UI"
@@ -179,7 +179,7 @@
         <Border x:Name="ToastBadge"
                 Visibility="Collapsed"
                 IsHitTestVisible="False"
-                Background="#E607C160"
+                Background="#E63A3F47"
                 CornerRadius="5"
                 Padding="10,5">
             <TextBlock x:Name="ToastText"
@@ -204,8 +204,8 @@
                            Stretch="Fill"
                            RenderOptions.BitmapScalingMode="NearestNeighbor"/>
                     <!-- Crosshair -->
-                    <Line X1="73" Y1="0" X2="73" Y2="106" Stroke="#CC07C160" StrokeThickness="1"/>
-                    <Line X1="0" Y1="53" X2="146" Y2="53" Stroke="#CC07C160" StrokeThickness="1"/>
+                    <Line X1="73" Y1="0" X2="73" Y2="106" Stroke="#CCB8C0CC" StrokeThickness="1"/>
+                    <Line X1="0" Y1="53" X2="146" Y2="53" Stroke="#CCB8C0CC" StrokeThickness="1"/>
                     <Rectangle Width="10" Height="10" Stroke="White" StrokeThickness="1" Fill="Transparent"/>
                 </Grid>
                 <StackPanel Margin="8,6,8,7">
@@ -307,7 +307,7 @@
                         <Path Data="M 4,4 L 12,12 M 12,4 L 4,12" Stroke="#E54D42" StrokeThickness="1.9" StrokeStartLineCap="Round" Width="16" Height="16"/>
                     </Button>
                     <!-- Complete / Copy -->
-                    <Button x:Name="BtnDone" Style="{StaticResource ToolBtnStyle}" Width="54" ToolTip="完成并复制到剪贴板 (Enter / 双击)" Click="BtnDone_Click" Background="#07C160" Foreground="White" Margin="3,0,0,0">
+                    <Button x:Name="BtnDone" Style="{StaticResource ToolBtnStyle}" Width="54" ToolTip="完成并复制到剪贴板 (Enter / 双击)" Click="BtnDone_Click" Background="#3A3F47" Foreground="White" Margin="3,0,0,0">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Path Data="M 2,7 L 5.5,10.5 L 12,3.5" Stroke="White" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Width="14" Height="14"/>
                             <TextBlock Text="完成" FontFamily="Microsoft YaHei UI" FontSize="12" FontWeight="SemiBold" Margin="3,-1,0,0"/>
@@ -335,7 +335,7 @@
                         <Ellipse x:Name="DotSmall" Width="5" Height="5" Fill="#666666"/>
                     </Button>
                     <Button x:Name="BtnSizeMedium" Style="{StaticResource SizeDotStyle}" Click="SizeDot_Click" Tag="Medium" ToolTip="中">
-                        <Ellipse x:Name="DotMedium" Width="9" Height="9" Fill="#07C160"/>
+                        <Ellipse x:Name="DotMedium" Width="9" Height="9" Fill="#2B3038"/>
                     </Button>
                     <Button x:Name="BtnSizeLarge" Style="{StaticResource SizeDotStyle}" Click="SizeDot_Click" Tag="Large" ToolTip="粗 / 大">
                         <Ellipse x:Name="DotLarge" Width="13" Height="13" Fill="#666666"/>
@@ -355,8 +355,8 @@
 
                     <!-- Mosaic Mode Toggle (for Mosaic tool) -->
                     <StackPanel x:Name="MosaicModePanel" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
-                        <Button x:Name="BtnMosaicPixel" Content="像素马赛克" FontFamily="Microsoft YaHei UI" FontSize="11.5" Padding="7,3" Margin="2,0" Cursor="Hand" Focusable="False" Click="MosaicMode_Click" Tag="Pixel" Background="#E6F8EE" Foreground="#07C160" BorderBrush="#07C160" BorderThickness="1"/>
-                        <Button x:Name="BtnMosaicBlur" Content="高斯模糊" FontFamily="Microsoft YaHei UI" FontSize="11.5" Padding="7,3" Margin="2,0" Cursor="Hand" Focusable="False" Click="MosaicMode_Click" Tag="Blur" Background="Transparent" Foreground="#444444" BorderBrush="#CCCCCC" BorderThickness="1"/>
+                        <Button x:Name="BtnMosaicPixel" Content="像素马赛克" FontFamily="Microsoft YaHei UI" FontSize="11.5" Padding="7,3" Margin="2,0" Cursor="Hand" Focusable="False" Click="MosaicMode_Click" Tag="Pixel" Background="#EAEDF1" Foreground="#1F2329" BorderBrush="#6B7280" BorderThickness="1"/>
+                        <Button x:Name="BtnMosaicBlur" Content="高斯模糊" FontFamily="Microsoft YaHei UI" FontSize="11.5" Padding="7,3" Margin="2,0" Cursor="Hand" Focusable="False" Click="MosaicMode_Click" Tag="Blur" Background="Transparent" Foreground="#555555" BorderBrush="#CCCCCC" BorderThickness="1"/>
                     </StackPanel>
                 </StackPanel>
             </Border>

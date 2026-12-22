@@ -1007,9 +1007,9 @@ public partial class CaptureOverlayWindow : Window
 
     private void UpdateToolButtonVisuals()
     {
-        var activeBg = new SolidColorBrush(WpfColor.FromRgb(0xE6, 0xF8, 0xEE));
-        var activeFg = new SolidColorBrush(WpfColor.FromRgb(0x07, 0xC1, 0x60));
-        var normalFg = new SolidColorBrush(WpfColor.FromRgb(0x2C, 0x2C, 0x2C));
+        var activeBg = new SolidColorBrush(WpfColor.FromRgb(0xE6, 0xE9, 0xEE));
+        var activeFg = new SolidColorBrush(WpfColor.FromRgb(0x1F, 0x23, 0x29));
+        var normalFg = new SolidColorBrush(WpfColor.FromRgb(0x4B, 0x55, 0x63));
 
         void SetState(WpfButton btn, AnnotationTool t)
         {
@@ -1043,8 +1043,8 @@ public partial class CaptureOverlayWindow : Window
         if (sender is not WpfButton btn || btn.Tag is not string tag) return;
         _currentSizeIndex = tag switch { "Small" => 0, "Large" => 2, _ => 1 };
 
-        var active = new SolidColorBrush(WpfColor.FromRgb(0x07, 0xC1, 0x60));
-        var inactive = new SolidColorBrush(WpfColor.FromRgb(0x66, 0x66, 0x66));
+        var active = new SolidColorBrush(WpfColor.FromRgb(0x1F, 0x23, 0x29));
+        var inactive = new SolidColorBrush(WpfColor.FromRgb(0x9C, 0xA3, 0xAF));
         DotSmall.Fill = _currentSizeIndex == 0 ? active : inactive;
         DotMedium.Fill = _currentSizeIndex == 1 ? active : inactive;
         DotLarge.Fill = _currentSizeIndex == 2 ? active : inactive;
@@ -1073,18 +1073,19 @@ public partial class CaptureOverlayWindow : Window
         if (sender is not WpfButton btn || btn.Tag is not string tag) return;
         _mosaicIsBlur = tag == "Blur";
 
-        var greenBg = new SolidColorBrush(WpfColor.FromRgb(0xE6, 0xF8, 0xEE));
-        var greenFg = new SolidColorBrush(WpfColor.FromRgb(0x07, 0xC1, 0x60));
-        var grayFg = new SolidColorBrush(WpfColor.FromRgb(0x44, 0x44, 0x44));
+        var activeBg = new SolidColorBrush(WpfColor.FromRgb(0xEA, 0xED, 0xF1));
+        var activeFg = new SolidColorBrush(WpfColor.FromRgb(0x1F, 0x23, 0x29));
+        var activeBd = new SolidColorBrush(WpfColor.FromRgb(0x6B, 0x72, 0x80));
+        var grayFg = new SolidColorBrush(WpfColor.FromRgb(0x55, 0x55, 0x55));
         var grayBd = new SolidColorBrush(WpfColor.FromRgb(0xCC, 0xCC, 0xCC));
 
-        BtnMosaicPixel.Background = !_mosaicIsBlur ? greenBg : WpfBrushes.Transparent;
-        BtnMosaicPixel.Foreground = !_mosaicIsBlur ? greenFg : grayFg;
-        BtnMosaicPixel.BorderBrush = !_mosaicIsBlur ? greenFg : grayBd;
+        BtnMosaicPixel.Background = !_mosaicIsBlur ? activeBg : WpfBrushes.Transparent;
+        BtnMosaicPixel.Foreground = !_mosaicIsBlur ? activeFg : grayFg;
+        BtnMosaicPixel.BorderBrush = !_mosaicIsBlur ? activeBd : grayBd;
 
-        BtnMosaicBlur.Background = _mosaicIsBlur ? greenBg : WpfBrushes.Transparent;
-        BtnMosaicBlur.Foreground = _mosaicIsBlur ? greenFg : grayFg;
-        BtnMosaicBlur.BorderBrush = _mosaicIsBlur ? greenFg : grayBd;
+        BtnMosaicBlur.Background = _mosaicIsBlur ? activeBg : WpfBrushes.Transparent;
+        BtnMosaicBlur.Foreground = _mosaicIsBlur ? activeFg : grayFg;
+        BtnMosaicBlur.BorderBrush = _mosaicIsBlur ? activeBd : grayBd;
     }
 
     private void BtnUndo_Click(object sender, RoutedEventArgs e) => Undo();

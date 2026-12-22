@@ -102,7 +102,7 @@
                         </Grid.ColumnDefinitions>
 
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Ellipse Width="7" Height="7" Fill="#07C160" Margin="0,0,6,0"/>
+                            <Ellipse Width="7" Height="7" Fill="#B8C0CC" Margin="0,0,6,0"/>
                             <TextBlock x:Name="TitleInfoText"
                                        Foreground="#F0F0F0"
                                        FontFamily="Segoe UI"

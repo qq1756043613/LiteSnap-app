@@ -197,10 +197,10 @@ public partial class LongCapturePanelWindow : Window
         StatusText.Text = text;
         StatusBanner.Background = new SolidColorBrush(isWarning
             ? WpfColor.FromRgb(0xFF, 0xF4, 0xE5)
-            : WpfColor.FromRgb(0xEE, 0xFB, 0xF3));
+            : WpfColor.FromRgb(0xF2, 0xF4, 0xF7));
         StatusText.Foreground = new SolidColorBrush(isWarning
-            ? WpfColor.FromRgb(0xD4, 0x6B, 0x08)
-            : WpfColor.FromRgb(0x06, 0x9B, 0x4D));
+            ? WpfColor.FromRgb(0xB4, 0x53, 0x09)
+            : WpfColor.FromRgb(0x37, 0x41, 0x51));
     }
 
     private void Finish(LongCaptureAction action)

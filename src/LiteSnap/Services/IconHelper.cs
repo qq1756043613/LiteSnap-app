@@ -43,7 +43,8 @@ public static class IconHelper
 
         float s = size / 32f;
 
-        using (var bgBrush = new SolidBrush(Color.FromArgb(0x07, 0xC1, 0x60)))
+        // Sleek neutral graphite badge
+        using (var bgBrush = new SolidBrush(Color.FromArgb(0x3A, 0x3F, 0x47)))
         using (var path = CreateRoundedRect(new RectangleF(2 * s, 2 * s, 28 * s, 28 * s), 7 * s))
         {
             g.FillPath(bgBrush, path);
