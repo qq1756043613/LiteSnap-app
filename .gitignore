@@ -1,0 +1,31 @@
+# 个人截图图片（严格忽略，绝不上传到 GitHub，更新程序也绝不影响）
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.webp
+*.gif
+*.tif
+*.tiff
+
+# 编译中间产物与缓存
+src/LiteSnap/bin/
+src/LiteSnap/obj/
+src/publish/
+*.dll
+*.pdb
+
+# 仅跟踪根目录的发布版主程序
+*.exe
+!LiteSnap.exe
+
+# IDE 与系统临时文件
+.vs/
+.idea/
+*.user
+*.suo
+*.cache
+*.tmp
+Thumbs.db
+.DS_Store
+desktop.ini

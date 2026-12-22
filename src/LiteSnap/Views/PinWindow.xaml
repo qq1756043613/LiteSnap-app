@@ -1,0 +1,164 @@
+<Window x:Class="LiteSnap.Views.PinWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        Topmost="True"
+        ShowInTaskbar="True"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+    <Window.Resources>
+        <Style x:Key="CaptionBtnStyle" TargetType="Button">
+            <Setter Property="Width" Value="30"/>
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#38FFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#55FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CloseBtnStyle" TargetType="Button" BasedOn="{StaticResource CaptionBtnStyle}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#E81123"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#C40F1E"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid x:Name="RootGrid" Margin="8">
+        <Border x:Name="FrameBorder"
+                BorderBrush="#50000000"
+                BorderThickness="1.5"
+                Background="#01000000"
+                ClipToBounds="True">
+            <Border.Effect>
+                <DropShadowEffect x:Name="FrameShadow" BlurRadius="12" ShadowDepth="2" Opacity="0.32" Color="Black"/>
+            </Border.Effect>
+
+            <Grid x:Name="ContentHost" Background="Transparent">
+                <!-- Pinned Screenshot Image -->
+                <Image x:Name="PinnedImage"
+                       Stretch="Uniform"
+                       RenderOptions.BitmapScalingMode="HighQuality"
+                       MouseLeftButtonDown="PinnedImage_MouseLeftButtonDown"/>
+
+                <!-- 8-Direction Resize Grips (edges & corners; placed before TitleBarOverlay so caption buttons stay 100% clickable) -->
+                <Border x:Name="ResizeN"  VerticalAlignment="Top"    Height="5" Margin="10,0,10,0" Background="Transparent" Cursor="SizeNS"   Tag="N"  MouseLeftButtonDown="ResizeGrip_MouseDown"/>
+                <Border x:Name="ResizeS"  VerticalAlignment="Bottom" Height="6" Margin="10,0,10,0" Background="Transparent" Cursor="SizeNS"   Tag="S"  MouseLeftButtonDown="ResizeGrip_MouseDown"/>
+                <Border x:Name="ResizeW"  HorizontalAlignment="Left"  Width="6" Margin="0,10,0,10" Background="Transparent" Cursor="SizeWE"   Tag="W"  MouseLeftButtonDown="ResizeGrip_MouseDown"/>
+                <Border x:Name="ResizeE"  HorizontalAlignment="Right" Width="6" Margin="0,10,0,10" Background="Transparent" Cursor="SizeWE"   Tag="E"  MouseLeftButtonDown="ResizeGrip_MouseDown"/>
+                <Border x:Name="ResizeNW" VerticalAlignment="Top"    HorizontalAlignment="Left"  Width="10" Height="10" Background="Transparent" Cursor="SizeNWSE" Tag="NW" MouseLeftButtonDown="ResizeGrip_MouseDown"/>
+                <Border x:Name="ResizeNE" VerticalAlignment="Top"    HorizontalAlignment="Right" Width="10" Height="10" Background="Transparent" Cursor="SizeNESW" Tag="NE" MouseLeftButtonDown="ResizeGrip_MouseDown"/>
+                <Border x:Name="ResizeSW" VerticalAlignment="Bottom" HorizontalAlignment="Left"  Width="10" Height="10" Background="Transparent" Cursor="SizeNESW" Tag="SW" MouseLeftButtonDown="ResizeGrip_MouseDown"/>
+                <Border x:Name="ResizeSE" VerticalAlignment="Bottom" HorizontalAlignment="Right" Width="12" Height="12" Background="Transparent" Cursor="SizeNWSE" Tag="SE" MouseLeftButtonDown="ResizeGrip_MouseDown"/>
+
+                <!-- Floating Title/Action Overlay Bar (appears on hover or when maximized; leaves 4px top strip for top-edge resize) -->
+                <Border x:Name="TitleBarOverlay"
+                        VerticalAlignment="Top"
+                        Margin="4,4,4,0"
+                        Height="28"
+                        CornerRadius="5"
+                        Background="#CC1C1C1C"
+                        Opacity="0"
+                        IsHitTestVisible="False"
+                        MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                    <Grid Margin="8,0,2,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Ellipse Width="7" Height="7" Fill="#07C160" Margin="0,0,6,0"/>
+                            <TextBlock x:Name="TitleInfoText"
+                                       Foreground="#F0F0F0"
+                                       FontFamily="Segoe UI"
+                                       FontSize="11.5"
+                                       VerticalAlignment="Center"
+                                       TextTrimming="CharacterEllipsis"
+                                       Text="贴图 · 100%"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <!-- Minimize -->
+                            <Button x:Name="BtnMinimize" Style="{StaticResource CaptionBtnStyle}" ToolTip="最小化到任务栏" Click="BtnMinimize_Click">
+                                <Path Data="M 0,5 H 10" Stroke="White" StrokeThickness="1.3" Width="10" Height="10"/>
+                            </Button>
+                            <!-- Maximize / Restore -->
+                            <Button x:Name="BtnMaxRestore" Style="{StaticResource CaptionBtnStyle}" ToolTip="最大化 / 还原" Click="BtnMaxRestore_Click">
+                                <Grid Width="10" Height="10">
+                                    <Rectangle x:Name="IconMaximize" Width="9" Height="9" Stroke="White" StrokeThickness="1.2" Fill="Transparent"/>
+                                    <Path x:Name="IconRestore" Visibility="Collapsed" Data="M 2,0 H 9 V 7 H 7 M 0,2 H 7 V 9 H 0 Z" Stroke="White" StrokeThickness="1.2"/>
+                                </Grid>
+                            </Button>
+                            <!-- Close -->
+                            <Button x:Name="BtnClose" Style="{StaticResource CloseBtnStyle}" ToolTip="关闭 (Esc)" Click="BtnClose_Click">
+                                <Path Data="M 1,1 L 9,9 M 9,1 L 1,9" Stroke="White" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="10" Height="10"/>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Floating Zoom / Opacity HUD Toast -->
+                <Border x:Name="HudBadge"
+                        Visibility="Collapsed"
+                        IsHitTestVisible="False"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Background="#CC1A1A1A"
+                        CornerRadius="5"
+                        Padding="10,4">
+                    <TextBlock x:Name="HudText"
+                               Foreground="White"
+                               FontFamily="Segoe UI"
+                               FontSize="12"
+                               FontWeight="SemiBold"/>
+                </Border>
+
+                <!-- Subtle Bottom-Right Resize Grip Visual Indicator (visible on hover) -->
+                <Path x:Name="CornerGripVisual"
+                      HorizontalAlignment="Right"
+                      VerticalAlignment="Bottom"
+                      Margin="0,0,3,3"
+                      Data="M 8,0 L 0,8 M 8,4 L 4,8"
+                      Stroke="#CCFFFFFF"
+                      StrokeThickness="1.3"
+                      IsHitTestVisible="False"
+                      Opacity="0"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

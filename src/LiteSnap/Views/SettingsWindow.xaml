@@ -1,0 +1,207 @@
+<Window x:Class="LiteSnap.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="LiteSnap 设置"
+        Width="470"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#F7F8FA"
+        FontFamily="Microsoft YaHei UI">
+    <Window.Resources>
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E6E8EB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="14,12"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+
+        <Style x:Key="HotkeyBoxStyle" TargetType="TextBox">
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="Width" Value="155"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Background" Value="#F5F7FA"/>
+            <Setter Property="BorderBrush" Value="#CFD5DC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="FlatBtnStyle" TargetType="Button">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="Background" Value="#F2F3F5"/>
+            <Setter Property="BorderBrush" Value="#D4D7DC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="#2C2C2C"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#E6E8EC"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryBtnStyle" TargetType="Button" BasedOn="{StaticResource FlatBtnStyle}">
+            <Setter Property="Background" Value="#07C160"/>
+            <Setter Property="BorderBrush" Value="#07C160"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#06AD56"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <StackPanel Margin="16">
+        <!-- Hotkey & WeChat Coexistence Card -->
+        <Border Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <TextBlock Text="快捷键与微信协同" FontSize="14" FontWeight="SemiBold" Foreground="#1F1F1F" Margin="0,0,0,10"/>
+
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="主截图快捷键" FontSize="13" Foreground="#2C2C2C"/>
+                        <TextBlock Text="点击右侧输入框后按下组合键修改" FontSize="11" Foreground="#888888"/>
+                    </StackPanel>
+                    <TextBox x:Name="PrimaryHotkeyBox"
+                             Grid.Column="1"
+                             Style="{StaticResource HotkeyBoxStyle}"
+                             PreviewKeyDown="PrimaryHotkeyBox_PreviewKeyDown"
+                             GotFocus="HotkeyBox_GotFocus"
+                             LostFocus="HotkeyBox_LostFocus"/>
+                </Grid>
+
+                <CheckBox x:Name="YieldToWeChatCheck"
+                          Content="检测到微信已登录时，优先放行主快捷键给微信截图"
+                          FontSize="12.5"
+                          Foreground="#2C2C2C"
+                          Margin="0,2,0,8"
+                          Checked="YieldToWeChatCheck_Changed"
+                          Unchecked="YieldToWeChatCheck_Changed"/>
+
+                <Border Background="#F2FAF5" BorderBrush="#CBEFD9" BorderThickness="1" CornerRadius="5" Padding="9,6" Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="WeChatStatusText"
+                                   FontSize="11.5"
+                                   Foreground="#068A45"
+                                   TextWrapping="Wrap"
+                                   VerticalAlignment="Center"/>
+                        <Button Grid.Column="1" Content="刷新" Style="{StaticResource FlatBtnStyle}" Height="24" Padding="8,0" Margin="8,0,0,0" FontSize="11" Click="BtnRefreshWeChat_Click"/>
+                    </Grid>
+                </Border>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="备用快捷键（强制唤起 LiteSnap）" FontSize="13" Foreground="#2C2C2C"/>
+                        <TextBlock Text="即使微信已登录也可随时使用长截屏/贴图" FontSize="11" Foreground="#888888"/>
+                    </StackPanel>
+                    <TextBox x:Name="FallbackHotkeyBox"
+                             Grid.Column="1"
+                             Style="{StaticResource HotkeyBoxStyle}"
+                             PreviewKeyDown="FallbackHotkeyBox_PreviewKeyDown"
+                             GotFocus="HotkeyBox_GotFocus"
+                             LostFocus="HotkeyBox_LostFocus"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Save Directory & Startup Card -->
+        <Border Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <TextBlock Text="保存与启动" FontSize="14" FontWeight="SemiBold" Foreground="#1F1F1F" Margin="0,0,0,10"/>
+
+                <TextBlock Text="默认截图保存目录" FontSize="12.5" Foreground="#2C2C2C" Margin="0,0,0,5"/>
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="SaveDirBox" Height="30" VerticalContentAlignment="Center" Padding="7,0" BorderBrush="#CFD5DC"/>
+                    <Button Grid.Column="1" Content="浏览..." Style="{StaticResource FlatBtnStyle}" Margin="6,0,0,0" Click="BtnBrowseDir_Click"/>
+                    <Button Grid.Column="2" Content="打开" Style="{StaticResource FlatBtnStyle}" Margin="6,0,0,0" Click="BtnOpenDir_Click"/>
+                </Grid>
+
+                <CheckBox x:Name="StartWithWindowsCheck"
+                          Content="开机自动启动 LiteSnap（静默最小化到系统托盘）"
+                          FontSize="12.5"
+                          Foreground="#2C2C2C"/>
+            </StackPanel>
+        </Border>
+
+        <!-- GitHub Sync & Auto-Update Card -->
+        <Border Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="GitHub 同步更新" FontSize="14" FontWeight="SemiBold" Foreground="#1F1F1F" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="VersionBadgeText" Grid.Column="1" FontFamily="Consolas" FontSize="12" Foreground="#07C160" VerticalAlignment="Center" Text="v1.1.0"/>
+                </Grid>
+
+                <TextBlock Text="GitHub 仓库（owner/repo 或完整地址）" FontSize="12" Foreground="#555555" Margin="0,0,0,4"/>
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="UpdateRepoBox" Height="30" VerticalContentAlignment="Center" Padding="7,0" BorderBrush="#CFD5DC"/>
+                    <Button x:Name="BtnCheckUpdateNow" Grid.Column="1" Content="立即检查更新" Style="{StaticResource FlatBtnStyle}" Margin="6,0,0,0" Click="BtnCheckUpdateNow_Click"/>
+                </Grid>
+
+                <CheckBox x:Name="AutoCheckUpdatesCheck"
+                          Content="启动时自动检查 GitHub 新版本"
+                          FontSize="12.5"
+                          Foreground="#2C2C2C"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Footer Buttons -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,4,0,0">
+            <Button Content="恢复默认" Style="{StaticResource FlatBtnStyle}" Margin="0,0,8,0" Click="BtnResetDefaults_Click"/>
+            <Button Content="取消" Style="{StaticResource FlatBtnStyle}" Width="72" Margin="0,0,8,0" Click="BtnCancel_Click"/>
+            <Button Content="保存设置" Style="{StaticResource PrimaryBtnStyle}" Width="88" Click="BtnSave_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
