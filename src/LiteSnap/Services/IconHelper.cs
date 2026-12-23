@@ -8,20 +8,71 @@ namespace LiteSnap.Services;
 public static class IconHelper
 {
     private static BitmapSource? _cachedWpfIcon;
+    private static readonly Uri IconResourceUri = new("pack://application:,,,/Assets/LiteSnap.ico", UriKind.Absolute);
 
     public static BitmapSource GetAppIconSource()
     {
         if (_cachedWpfIcon is not null)
             return _cachedWpfIcon;
 
-        using var bmp = CreateLogoBitmap(64);
-        _cachedWpfIcon = ScreenCaptureService.ToBitmapSource(bmp);
-        return _cachedWpfIcon;
+        try
+        {
+            var decoder = new IconBitmapDecoder(
+                IconResourceUri,
+                BitmapCreateOptions.PreservePixelFormat,
+                BitmapCacheOption.OnLoad);
+
+            // Pick crisp 64px or largest available frame for WPF window/taskbar icons
+            var best = decoder.Frames
+                .OrderByDescending(f => f.PixelWidth)
+                .FirstOrDefault(f => f.PixelWidth <= 64)
+                ?? decoder.Frames[0];
+
+            best.Freeze();
+            _cachedWpfIcon = best;
+            return _cachedWpfIcon;
+        }
+        catch
+        {
+            using var bmp = CreateFallbackBitmap(64);
+            _cachedWpfIcon = ScreenCaptureService.ToBitmapSource(bmp);
+            return _cachedWpfIcon;
+        }
     }
 
     public static Icon CreateTrayIcon()
     {
-        using var bmp = CreateLogoBitmap(32);
+        try
+        {
+            // Prefer extracting directly from the exe's embedded Win32 icon resource (Windows picks exact DPI tray size)
+            var exePath = Environment.ProcessPath;
+            if (!string.IsNullOrWhiteSpace(exePath))
+            {
+                var associated = Icon.ExtractAssociatedIcon(exePath);
+                if (associated is not null)
+                    return associated;
+            }
+        }
+        catch
+        {
+            // Fallback to embedded WPF resource stream below
+        }
+
+        try
+        {
+            var streamInfo = System.Windows.Application.GetResourceStream(IconResourceUri);
+            if (streamInfo?.Stream is not null)
+            {
+                using var s = streamInfo.Stream;
+                return new Icon(s, new Size(32, 32));
+            }
+        }
+        catch
+        {
+            // Fallback to procedural icon
+        }
+
+        using var bmp = CreateFallbackBitmap(32);
         IntPtr hIcon = bmp.GetHicon();
         try
         {
@@ -34,7 +85,7 @@ public static class IconHelper
         }
     }
 
-    private static Bitmap CreateLogoBitmap(int size)
+    private static Bitmap CreateFallbackBitmap(int size)
     {
         var bmp = new Bitmap(size, size);
         using var g = Graphics.FromImage(bmp);
@@ -43,7 +94,6 @@ public static class IconHelper
 
         float s = size / 32f;
 
-        // Sleek neutral graphite badge
         using (var bgBrush = new SolidBrush(Color.FromArgb(0x3A, 0x3F, 0x47)))
         using (var path = CreateRoundedRect(new RectangleF(2 * s, 2 * s, 28 * s, 28 * s), 7 * s))
         {
